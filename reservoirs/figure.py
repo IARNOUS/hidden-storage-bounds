@@ -1,4 +1,4 @@
-"""Generate Figure 1 for the calibrated three-reservoir example.
+"""Generate both figures for the nonlinear reservoir examples.
 
 The same record is plotted against time and cumulative volume. The two
 lines in panel (b) pass through the last measurement. Their starting
@@ -94,4 +94,34 @@ b.legend(handles=legend,frameon=False,loc='upper left',bbox_to_anchor=(.521,.989
          handlelength=2.1,handletextpad=.52,borderpad=.24,fontsize=11.8,labelspacing=.37)
 fig.savefig(out/'reservoirs.pdf',metadata={'Title':'Reservoir bounds from rate and cumulative volume','CreationDate':None})
 fig.savefig(out/'reservoirs.svg',metadata={'Date':None})
+plt.close(fig)
+
+# Figure 2. Plot the very same knots used by the rational checks.
+from paired import CURVES, K as threshold
+fig=plt.figure(figsize=(3.12,1.58))
+ax=fig.add_axes([.149,.214,.806,.724])
+ax.set_xlim(0,8.22)
+ax.set_ylim(0,5.87)
+ax.set_xticks([0,2,4,6,8])
+ax.set_yticks([.5,3.5,5.5])
+ax.tick_params(labelsize=9.7,length=2.5,pad=2.6,width=.65)
+ax.spines['left'].set_bounds(0,5.5)
+ax.spines['bottom'].set_bounds(0,8)
+ax.spines['bottom'].set_linewidth(.65)
+ax.spines['left'].set_linewidth(.65)
+ax.text(-.155,.96,r'$q$',transform=ax.transAxes,fontsize=11,ha='center',va='center')
+ax.text(1.025,-.116,r'$t$',transform=ax.transAxes,fontsize=11,ha='center',va='center')
+ax.fill([0,0,4],[float(threshold),5.5,float(threshold)],fc='#dbecee',ec='none')
+ax.fill([0,2,4],[5.5,5,3.5],fc='#79bdc0',ec='none')
+ax.plot([0,8],[threshold]*2,color=soft,lw=.8,ls=(0,(2,2.2)))
+ax.text(7.95,3.77,r'$K_3$',fontsize=9.8,color=soft,ha='right')
+for curve,colour,style,marker in zip(CURVES,[full,ink],['solid',(0,(4,1.9))],['o','s']):
+    xx,yy=np.array(curve,dtype=float).T
+    ax.plot(xx,yy,color=colour,ls=style,lw=1.45,solid_capstyle='round',zorder=3)
+    ax.plot(xx[1],yy[1],marker,ms=3.9,mec='white',mew=.5,color=colour,zorder=4)
+ax.plot([0,4,8],[5.5,3.5,.5],'o',ms=3.2,color=ink,clip_on=False,zorder=5)
+ax.text(2.18,5.14,'I',fontsize=10.5,color=full,fontweight='bold')
+ax.text(6.2,2.47,'II',fontsize=10.5,color=ink,fontweight='bold')
+fig.savefig(out/'two-records.pdf',metadata={'Title':'Equal endpoints and release, different storage bounds','CreationDate':None})
+fig.savefig(out/'two-records.svg',metadata={'Date':None})
 plt.close(fig)

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software when using the reservoir examples, numerical checks or figures."
 type: software
 title: "Hidden Storage Bounds"
-version: "1.2.0"
+version: "1.3.0"
 authors:
   - family-names: "Arnous"
     given-names: "Ibrahim"
@@ -12,9 +12,10 @@ url: "https://github.com/IARNOUS/hidden-storage-bounds/tree/main/reservoirs"
 abstract: >-
   Reproducible calculations for An area formula for hidden storage in
   nonlinear reservoirs. The reservoir code tests the attainable volume
-  ranges and the endpoint criterion. It generates the two plots in
-  Figure 1 from the same outflow record. The repository also
-  preserves the earlier two-terminal network simulations.
+  ranges and the endpoint criterion. It reproduces both figures
+  and verifies the example of two records with different upper limits
+  using exact arithmetic. The repository also preserves the earlier
+  two-terminal network simulations.
 keywords:
   - nonlinear reservoirs
   - inverse problems

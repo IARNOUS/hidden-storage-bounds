@@ -324,6 +324,8 @@ def check_profiles():
     assert np.min(np.diff(np.diff(h)/np.diff(cumulative(h,t))))>0
     print("Rate versus individual release. Four endpoint tests and the curvature control passed.")
 
+from paired import check_curves
+check_curves()
 check_profiles()
 test_records()
 test_pairs()

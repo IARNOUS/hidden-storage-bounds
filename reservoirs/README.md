@@ -1,6 +1,6 @@
 # An area formula for hidden storage in nonlinear reservoirs
 
-Ibrahim Arnous · Hidden Storage Bounds 1.2.0
+Ibrahim Arnous · Hidden Storage Bounds 1.3.0
 
 ## Run the example
 
@@ -16,7 +16,7 @@ The scripts use the formulas in the note. They require no observations or extern
 
 ![The area of 0.8 above the single-reservoir rate limit moves the start of the line. The two lines intersect the volume axis at 3.5 and 2.7.](reservoirs.svg)
 
-[Figure 1 (PDF)](reservoirs.pdf) · [Text description](figure-description.txt) · [Checks](check.py) · [Plotting script](figure.py)
+[Figure 1 (PDF)](reservoirs.pdf) · [Figure 2 (PDF)](two-records.pdf) · [Text descriptions](figure-description.txt) · [Checks](check.py) · [Plotting script](figure.py)
 
 ## Reading Figure 1
 
@@ -39,6 +39,31 @@ With the final readings alone, set s = 0. With the full record, set s = 0.8. The
 
 The two-reservoir rows use the same observed curve. One reservoir can then start as high as two, leaving a smaller area of 0.2 above this threshold. The last row adds a minimum initial volume. When only a lower bound of two on the count is known, the two-reservoir interval is exact because the intervals shrink as the count rises.
 
+## What the intermediate rates tell us
+
+Two records for three reservoirs start at 5.5, cross the same threshold of 3.5 at time 4 and end at 0.5 at time 8. Both release 27 units. Connect each record's start, bend and end with straight segments. Both curves are positive, decreasing and concave, so they satisfy the log-concavity hypothesis.
+
+![Record I has an extra unit of area above the threshold, although both records have the same total area](two-records.svg)
+
+| Record | Bend (time, rate) | Area above 3.5 | Exact range of initial volume |
+| --- | --- | ---: | --- |
+| I | (2, 5) | 5 | 27 < C < 49 |
+| II | (6, 2.5) | 4 | 27 < C < 50 |
+
+The final rate and volume alone give the same upper limit of 54 for both records. With the full record, the upper limit is 54 minus the area above 3.5. At 49.5 units, the first record is impossible. For the second, start two reservoirs with 2.25 units each and give each the rate h(t) = max(1 − 2t/9, 0). Both empty at time 4.5. Their remaining fractions are h(t)².
+
+Start the third reservoir with 45 units. Its rate q(t) − 2h(t) has slopes −1/18, −1/2 and −1 on the intervals separated by times 4.5 and 6. It releases 22.5 units and ends half full at rate 0.5. Its rate is concave, strictly decreasing and satisfies the endpoint test. The three initial volumes sum to 49.5. Run the following command to check the arithmetic with exact fractions.
+
+    python paired.py
+
+## Connection with classical mixture bounds
+
+Divide each rate by its initial value and view the result as a survival curve. The combined rate divided by Q is a mixture of these curves with weights equal to the individual shares of the initial flow. To maximize the contribution of a component of weight Kₙ/Q, the classical trimming bound assigns that component the longest durations. In flow units its contribution at time t is min(q(t), Kₙ). The other reservoirs must therefore release at least the area above Kₙ.
+
+This argument gives the bound for a mixture. A draining reservoir with a strictly increasing law cannot sustain the flat beginning of that extremal rate. Equation (7) replaces the constant ceiling with a gently declining one and keeps the observed sum unchanged. The proof checks that the individual rates obey the calibration and realizes every interior total.
+
+See J. L. Horowitz and C. F. Manski, [Identification and Robustness with Contaminated and Corrupted Data](https://doi.org/10.2307/2951627), *Econometrica* 63 (1995), 281–302, Corollary 4.1.
+
 ## Why the endpoints suffice
 
 For a reservoir of initial volume a, let u be the volume it has released. Its remaining fraction is the straight line 1 − u/a. If its rate h is log-concave in time while positive, the slope of h against u is the time derivative of log h. That slope cannot increase, so the rate curve is concave. The gap above the straight line takes its minimum at an endpoint. This test uses each reservoir's own release.
@@ -47,6 +72,7 @@ Plotting rate against cumulative volume goes back at least to [Arps (1945), equa
 
 ## What the checks cover
 
+- [The two records](paired.py) are checked by exact integration on each line segment, including the area above the threshold and the three individual rates for record II.
 - Exact rational arithmetic checks the area, the relation between flow and volume, both intercepts and the closed interval when each of two reservoirs starts with at least one volume unit.
 - Four examples check the slope and endpoint argument, including a curve with a corner and one that reaches zero. An inverse-time decline checks that the curvature can reverse outside the hypothesis.
 - For two unit linear reservoirs the total flow is 2 exp(−t). At time log 4, the upper limit changes from 3 to 2 + log 2. A separate inverse-time example shows why the final-time inequality can be loose outside the log-concave class.
@@ -56,4 +82,4 @@ These computations test particular constructions on time grids. The proof in the
 
 ## Citation
 
-Ibrahim Arnous (2027). *Hidden Storage Bounds*, version 1.2.0. [Source repository](https://github.com/IARNOUS/hidden-storage-bounds/tree/main/reservoirs).
+Ibrahim Arnous (2027). *Hidden Storage Bounds*, version 1.3.0. [Source repository](https://github.com/IARNOUS/hidden-storage-bounds/tree/main/reservoirs).
