@@ -1,6 +1,6 @@
 # An area formula for hidden storage in nonlinear reservoirs
 
-Ibrahim Arnous · Hidden Storage Bounds 1.1.0
+Ibrahim Arnous · Hidden Storage Bounds 1.2.0
 
 ## Run the example
 
@@ -14,13 +14,21 @@ python figure.py
 
 The scripts use the formulas in the note. They require no observations or external data. Run Python with assertions enabled. The file [reference-output.txt](reference-output.txt) gives the expected console output. The last few digits of floating-point values can vary by platform.
 
-![The area above each threshold determines the reduction in the upper limit](reservoirs.svg)
+![The area of 0.8 above the single-reservoir rate limit moves the start of the line. The two lines intersect the volume axis at 3.5 and 2.7.](reservoirs.svg)
 
 [Figure 1 (PDF)](reservoirs.pdf) · [Text description](figure-description.txt) · [Checks](check.py) · [Plotting script](figure.py)
 
 ## Reading Figure 1
 
-The combined rate decreases linearly from 3 to 0.5 in one minute. The collected volume is 1.75. Each full reservoir supplies at least one unit per minute. With two reservoirs, neither can supply more than two. With three, none can supply more than one. This determines the two horizontal lines in the figure.
+**Panel (a).** Three full reservoirs drain through one meter. Each reservoir's rate is at least the fraction of its initial volume still inside, in calibrated units. Each rate starts at one or higher. The total starts at three, so each rate starts at one and can only fall. Any flow above one must include a contribution from the other two reservoirs, whichever one we pick. The measured rate is q(t) = 3 − 5t/2 for one minute. The shaded triangle has area 0.8.
+
+**Panel (b).** The same rate plotted against the volume released is q = √(9 − 5z). The final reading is (A, θ) = (1.75, 0.5). Draw a line through that point and (s, 1). Its horizontal intercept is
+
+$$
+U(s)=s+\frac{A-s}{1-\theta}.
+$$
+
+With the final readings alone, set s = 0. With the full record, set s = 0.8. The open circles show strict upper limits on initial volume. The measured rate starts at three. The lines start at one because of the calibration.
 
 | Observations and assumptions | Area above the threshold | Possible total initial volume |
 | --- | ---: | --- |
@@ -29,11 +37,18 @@ The combined rate decreases linearly from 3 to 0.5 in one minute. The collected 
 | Full record, three reservoirs | 0.8 | 1.75 < C < 2.70 |
 | Two reservoirs with at least one volume unit each, either observation | 0.2 for the full record | 2.00 ≤ C ≤ 2.50 |
 
-The last row adds a minimum initial volume. When only a lower bound of two on the count is known, the two-reservoir interval is exact because the intervals shrink as the count rises.
+The two-reservoir rows use the same observed curve. One reservoir can then start as high as two, leaving a smaller area of 0.2 above this threshold. The last row adds a minimum initial volume. When only a lower bound of two on the count is known, the two-reservoir interval is exact because the intervals shrink as the count rises.
+
+## Why the endpoints suffice
+
+For a reservoir of initial volume a, let u be the volume it has released. Its remaining fraction is the straight line 1 − u/a. If its rate h is log-concave in time while positive, the slope of h against u is the time derivative of log h. That slope cannot increase, so the rate curve is concave. The gap above the straight line takes its minimum at an endpoint. This test uses each reservoir's own release.
+
+Plotting rate against cumulative volume goes back at least to [Arps (1945), equation (4)](https://doi.org/10.2118/945228-G). Exponential decline gives a straight measured line. Here the comparison lines use the calibration and the area forced by the other reservoirs. For the concavity criterion see [Bobkov (1996)](https://doi.org/10.1214/aop/1042644706) and [Saumard and Wellner (2014), Proposition 2.22(c)](https://doi.org/10.1214/14-SS107).
 
 ## What the checks cover
 
-- Exact rational arithmetic checks the example and the closed interval when each of two reservoirs starts with at least one volume unit.
+- Exact rational arithmetic checks the area, the relation between flow and volume, both intercepts and the closed interval when each of two reservoirs starts with at least one volume unit.
+- Four examples check the slope and endpoint argument, including a curve with a corner and one that reaches zero. An inverse-time decline checks that the curvature can reverse outside the hypothesis.
 - For two unit linear reservoirs the total flow is 2 exp(−t). At time log 4, the upper limit changes from 3 to 2 + log 2. A separate inverse-time example shows why the final-time inequality can be loose outside the log-concave class.
 - The program samples 1,728 full-record constructions below the unit rate, 243 constructions for the final readings and 384 constructions at or above the unit rate, including 96 at equality. It also checks 156 upper limits across different counts.
 
@@ -41,4 +56,4 @@ These computations test particular constructions on time grids. The proof in the
 
 ## Citation
 
-Ibrahim Arnous (2027). *Hidden Storage Bounds*, version 1.1.0. [Source repository](https://github.com/IARNOUS/hidden-storage-bounds/tree/main/reservoirs).
+Ibrahim Arnous (2027). *Hidden Storage Bounds*, version 1.2.0. [Source repository](https://github.com/IARNOUS/hidden-storage-bounds/tree/main/reservoirs).

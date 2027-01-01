@@ -1,5 +1,7 @@
+Figure 1. Exact area, observed curve and both intercepts passed.
 One-minute examples passed (exact rational arithmetic).
 Inverse-time example. Earlier and final upper limits 9.77931293585074 10.187313284195078
+Rate versus individual release. Four endpoint tests and the curvature control passed.
 Power split checks 1728 minimum sampled discharge minus fraction 0.0
 Pair constructions checked 243 including the boundary A = I.
 Unbounded-range checks 384, including 96 at theta = 1.

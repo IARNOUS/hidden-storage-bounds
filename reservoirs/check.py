@@ -28,6 +28,26 @@ assert upper(L3)<upper(L)
 assert 1-(F(1,2))**2==F(3,4)
 assert 1-F(1,2)==F(1,2)
 grid=[F(j,200) for j in range(201)]
+# Figure 1. With s fixed, the line through (s,1) and (A,theta)
+# has intercept s+(A-s)/(1-theta). Its slope is negative.
+def intercept(s):
+    return s+(A-s)/(1-theta)
+
+assert (intercept(0),intercept(L3)) == (F(7,2), F(27,10))
+assert intercept(0)-intercept(L3) == theta*L3/(1-theta)
+for s0 in (F(0), L, L3):
+    assert intercept(s0)==upper(s0)
+    assert (intercept(s0)-A)/(intercept(s0)-s0)==theta
+for t in grid:
+    assert q(t)**2 == 9-5*volume(t)
+    if q(t)<1:
+        # Every earlier eligible line through (L3,1) has at least
+        # the final line's intercept for this log-concave example.
+        cap = L3+(volume(t)-L3)/(1-q(t))
+        assert cap>=intercept(L3)
+assert Q==3 and q(F(4,5))==1
+print("Figure 1. Exact area, observed curve and both intercepts passed.")
+
 # A specified split for each C between 2 and 5/2.
 for j in range(101):
     a=1+F(j,200)
@@ -278,6 +298,33 @@ def test_counts():
                     tests+=1
     print(f"Nested upper limits checked {tests}.")
 
+
+def check_profiles():
+    """Check (6) against the individual release, including a corner and emptying."""
+    t=np.linspace(0.,1.,2049)
+    a=1.8
+    examples=[
+        np.exp(-.4*t),                                # affine in release
+        np.exp(-.3*t-.5*t*t),                         # smooth
+        np.exp(-np.maximum(.2*t,.9*t-.35)),           # corner at time 1/2
+        1-t,                                          # reaches zero at endpoint
+    ]
+    for rate in examples:
+        u=cumulative(rate,t)
+        assert np.all(np.diff(u)>0)
+        slopes=np.diff(rate)/np.diff(u)
+        assert np.max(np.diff(slopes))<1.e-8
+        # For any proposed volume the gap is concave, including
+        # volumes where the endpoint test correctly rejects the fit.
+        for vol in (u[-1],a,10.):
+            gap=rate-(1-u/vol)
+            assert abs(np.min(gap)-min(gap[0],gap[-1]))<1.e-10
+    # An inverse-time decline has the opposite curvature.
+    h=1/(1+t)
+    assert np.min(np.diff(np.diff(h)/np.diff(cumulative(h,t))))>0
+    print("Rate versus individual release. Four endpoint tests and the curvature control passed.")
+
+check_profiles()
 test_records()
 test_pairs()
 test_nonbinding()
