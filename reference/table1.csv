@@ -1,0 +1,4 @@
+law,stop_path,stop_effective,lower_60,upper_path_60,upper_effective_60
+Linear,94.00,75.25,19.435,26.709,21.695
+Quadratic blend,83.00,67.75,19.763,24.797,21.427
+Cubic blend,57.50,48.33,19.982,20.724,20.260
