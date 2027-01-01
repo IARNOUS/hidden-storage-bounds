@@ -1,0 +1,7 @@
+One-minute examples passed (exact rational arithmetic).
+Inverse-time example. Earlier and final upper limits 9.77931293585074 10.187313284195078
+Power split checks 1728 minimum sampled discharge minus fraction 0.0
+Pair constructions checked 243 including the boundary A = I.
+Unbounded-range checks 384, including 96 at theta = 1.
+Other reservoirs empty in 96 and still flowing in 288.
+Nested upper limits checked 156.

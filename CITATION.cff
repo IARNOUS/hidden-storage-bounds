@@ -1,20 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite this software when using the simulations, figures or numerical results."
+message: "Please cite this software when using the reservoir examples, numerical checks or figures."
 type: software
 title: "Hidden Storage Bounds"
-version: "1.0.0"
+version: "1.1.0"
 authors:
   - family-names: "Arnous"
     given-names: "Ibrahim"
     affiliation: "Embry-Riddle Aeronautical University"
 repository-code: "https://github.com/IARNOUS/hidden-storage-bounds"
-url: "https://github.com/IARNOUS/hidden-storage-bounds"
+url: "https://github.com/IARNOUS/hidden-storage-bounds/tree/main/reservoirs"
 abstract: >-
-  Reproducible calculations for finite-time bounds on total storage in
-  nonlinear flow networks. Includes two-terminal pump experiments,
-  an extremal family of linear networks and effective resistance comparisons.
+  Reproducible calculations for An area formula for hidden storage in
+  nonlinear reservoirs. The reservoir code checks the achievable ranges
+  of total initial volume and generates Figure 1. The repository also
+  preserves the earlier two-terminal network simulations.
 keywords:
-  - nonlinear networks
-  - hydraulic compliance
-  - effective resistance
+  - nonlinear reservoirs
   - inverse problems
+  - storage bounds
+  - nonlinear dynamics
+  - effective resistance
